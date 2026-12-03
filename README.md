@@ -45,6 +45,11 @@ This code repository is licensed under the Apache-2.0 License. Models used in th
 
 ## Changelog
 
+- **v1.4.3** (2026-12-02)
+  - Add pi-H3 1.5 workflows, now the recommended pi-H3 workflows. The pi-H3 1.0 workflows move to `workflows/legacy/pi-H3-1.0`.
+  - Fix the `expected scalar type BFloat16 but found Half` error of the pi-H3 DWD head without dynamic VRAM ([#44](https://github.com/Lakonik/ComfyUI-piFlow/issues/44)).
+  - Remove the Spark-H3 workaround from the pi-H3 docs, as the Spark-H3 Linux archives for RTX 30 and 40 series GPUs are fixed ([#47](https://github.com/Lakonik/ComfyUI-piFlow/issues/47)).
+
 - **v1.4.2** (2026-11-21)
   - Add pi-H3 workflows with Spark-Attn ([Spark-H3](https://github.com/zechengtang/Spark-H3)), now the recommended pi-H3 workflows.
   - Add the speed benchmark of the pi-H3 Spark-Attn workflow.
