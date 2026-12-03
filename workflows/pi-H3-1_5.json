@@ -317,7 +317,7 @@
       "type": "KSamplerSelect",
       "pos": [
         970,
-        812
+        702
       ],
       "size": [
         270,
@@ -359,7 +359,7 @@
       "type": "pi-Flow Scheduler",
       "pos": [
         970,
-        612
+        502
       ],
       "size": [
         281.62109375,
@@ -400,7 +400,7 @@
           "widget": {
             "name": "max_raw_t"
           },
-          "link": 45
+          "link": null
         },
         {
           "localized_name": "final_step_size_scale",
@@ -428,8 +428,8 @@
       "widgets_values": [
         2,
         0,
-        0.93,
-        0.6
+        1.0,
+        0.5
       ]
     },
     {
@@ -437,7 +437,7 @@
       "type": "BasicGuider",
       "pos": [
         970,
-        1092
+        982
       ],
       "size": [
         159.568359375,
@@ -479,7 +479,7 @@
       "type": "RandomNoise",
       "pos": [
         970,
-        940
+        830
       ],
       "size": [
         270,
@@ -961,14 +961,14 @@
     },
     {
       "id": 20,
-      "type": "SolAttnPatch",
+      "type": "BlockSparseAttention",
       "pos": [
         970,
         182
       ],
       "size": [
-        300,
-        360
+        270,
+        250
       ],
       "flags": {},
       "order": 17,
@@ -981,18 +981,20 @@
           "link": 26
         },
         {
-          "localized_name": "tau_profile",
-          "name": "tau_profile",
-          "shape": 7,
-          "type": "STRING",
+          "localized_name": "method",
+          "name": "selection",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "selection"
+          },
           "link": null
         },
         {
           "localized_name": "tau",
-          "name": "tau",
+          "name": "selection.tau",
           "type": "FLOAT",
           "widget": {
-            "name": "tau"
+            "name": "selection.tau"
           },
           "link": null
         },
@@ -1015,6 +1017,15 @@
           "link": null
         },
         {
+          "localized_name": "dense_blocks",
+          "name": "dense_blocks",
+          "type": "STRING",
+          "widget": {
+            "name": "dense_blocks"
+          },
+          "link": null
+        },
+        {
           "localized_name": "min_tokens",
           "name": "min_tokens",
           "type": "INT",
@@ -1024,11 +1035,11 @@
           "link": null
         },
         {
-          "localized_name": "int8_qk",
-          "name": "int8_qk",
-          "type": "BOOLEAN",
+          "localized_name": "extra_tokens",
+          "name": "extra_tokens",
+          "type": "INT",
           "widget": {
-            "name": "int8_qk"
+            "name": "extra_tokens"
           },
           "link": null
         },
@@ -1042,33 +1053,6 @@
           "link": null
         },
         {
-          "localized_name": "morton",
-          "name": "morton",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "morton"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "morton_curve",
-          "name": "morton_curve",
-          "type": "COMBO",
-          "widget": {
-            "name": "morton_curve"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "int8_pv",
-          "name": "int8_pv",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "int8_pv"
-          },
-          "link": null
-        },
-        {
           "localized_name": "verbose",
           "name": "verbose",
           "type": "BOOLEAN",
@@ -1076,30 +1060,12 @@
             "name": "verbose"
           },
           "link": null
-        },
-        {
-          "localized_name": "use_tma",
-          "name": "use_tma",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "use_tma"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "dense_blocks",
-          "name": "dense_blocks",
-          "type": "STRING",
-          "widget": {
-            "name": "dense_blocks"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "MODEL",
-          "name": "MODEL",
+          "localized_name": "model",
+          "name": "model",
           "type": "MODEL",
           "links": [
             9,
@@ -1108,21 +1074,18 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "SolAttnPatch"
+        "Node name for S&R": "BlockSparseAttention"
       },
       "widgets_values": [
-        1.0,
-        0.0,
-        1.0,
+        "sol-attn",
+        1,
         0,
-        false,
+        1,
+        "0, 1",
+        12288,
+        0,
         "exact_kv_and_rows",
-        false,
-        "2d_frame",
-        false,
-        false,
-        false,
-        "0-1"
+        false
       ]
     },
     {
@@ -1504,14 +1467,14 @@
       "title": "Model links",
       "properties": {},
       "widgets_values": [
-        "## pi-H3 FL2VA\n\nThis is an FL2VA (first-last-frame to video and audio) workflow. It generates a video with synchronized audio from a text prompt, optionally conditioned on a first frame, a last frame, or both.\n\n## Model links\n\n**Base model**\n\n- Download [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) and save it to\n<br>`models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors`\n\n**pi-H3 adapters**\n\n- Download [pi_h3_2step_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_adapter/diffusion_pytorch_model.safetensors) and save it to \n<br>`models/loras/pi_h3_2step_adapter.safetensors`\n\n- Download [pi_h3_4step_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_adapter/diffusion_pytorch_model.safetensors) and save it to \n<br>`models/loras/pi_h3_4step_adapter.safetensors`\n\n**Text encoder**\n\n- Download [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) and save it to\n<br>`models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`\n\n**VAE**\n\n- Download [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) and save it to\n<br>`models/vae/minimax_h3_video_vae_int8_convrot.safetensors`\n\n  The video VAE only encodes the first and last frames, and decodes the video in the workflow without DWD.\n\n- Download [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) and save it to\n<br>`models/vae/minimax_h3_audio_vae_fp32.safetensors`\n\n**Model Storage Location**\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_fl2va_pruned_int8_convrot.safetensors\n│   ├── 📂 loras/\n│   │   ├── pi_h3_2step_adapter.safetensors\n│   │   └── pi_h3_4step_adapter.safetensors\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_int8_convrot.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Sampler steps\n\n`steps` on `pi-H3 Adapter (2 or 4 steps)` selects the adapter and its recommended `max_raw_t` (0.93 for 2 steps, 0.96 for 4 steps). `final_step_size_scale` is 0.6. `ModelSamplingMiniMaxH3` sets the video and audio shifts (12 and 3 by default).\n\n## Sparse attention\n\n`Patch Sol-Attn` (Kijai's BF16 Sol-Attn) speeds up sampling. It comes from [ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton): clone it into `custom_nodes` (it needs Triton; on Windows, `triton-windows`). Bypass it to use dense attention."
+        "## pi-H3 1.5 FL2VA\n\nThis is an FL2VA (first-last-frame to video and audio) workflow. It generates a video with synchronized audio from a text prompt, optionally conditioned on a first frame, a last frame, or both.\n\npi-H3 1.5 works best with detailed prompts in the [official MiniMax H3 format](https://huggingface.co/MiniMaxAI/MiniMax-H3#prompting-guidance), like the example prompt.\n\n## Model links\n\n**Base model**\n\n- Download [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) and save it to\n<br>`models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors`\n\n**pi-H3 adapters**\n\n- Download [pi_h3_1_5_2step_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_adapter/diffusion_pytorch_model.safetensors) and save it to \n<br>`models/loras/pi_h3_1_5_2step_adapter.safetensors`\n\n- Download [pi_h3_1_5_4step_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_adapter/diffusion_pytorch_model.safetensors) and save it to \n<br>`models/loras/pi_h3_1_5_4step_adapter.safetensors`\n\n**Text encoder**\n\n- Download [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) and save it to\n<br>`models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`\n\n**VAE**\n\n- Download [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) and save it to\n<br>`models/vae/minimax_h3_video_vae_int8_convrot.safetensors`\n\n  The video VAE only encodes the first and last frames, and decodes the video in the workflow without DWD.\n\n- Download [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) and save it to\n<br>`models/vae/minimax_h3_audio_vae_fp32.safetensors`\n\n**Model Storage Location**\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_fl2va_pruned_int8_convrot.safetensors\n│   ├── 📂 loras/\n│   │   ├── pi_h3_1_5_2step_adapter.safetensors\n│   │   └── pi_h3_1_5_4step_adapter.safetensors\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_int8_convrot.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Sampler steps\n\n`steps` on `pi-H3 Adapter (2 or 4 steps)` selects the 2-step or 4-step adapter. `pi-Flow Scheduler` uses `max_raw_t` 1.0 and `final_step_size_scale` 0.5 for both. `ModelSamplingMiniMaxH3` sets the video and audio shifts (12 and 3 by default).\n\n## Sparse attention\n\n`Model Sparse Attention` (ComfyUI's built-in Sol-Attn) speeds up sampling, but lowers the quality noticeably. For much better quality, use the Spark-Attn version of this workflow for your GPU (pi-H3-1_5-Spark-SM86.json, pi-H3-1_5-Spark-SM89.json or pi-H3-1_5-Spark-SM120.json) instead. Bypass it to use dense attention."
       ],
       "color": "#432",
       "bgcolor": "#653"
     },
     {
       "id": 39,
-      "type": "799b4c5b-8fb3-4168-95e1-01c22ef56fe8",
+      "type": "757ac97e-9622-4cda-87b9-113d40e70884",
       "pos": [
         30,
         334
@@ -1566,15 +1529,6 @@
           ]
         },
         {
-          "label": "max_raw_t",
-          "localized_name": "FLOAT",
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": [
-            45
-          ]
-        },
-        {
           "label": "model",
           "localized_name": "output",
           "name": "output",
@@ -1590,8 +1544,8 @@
       },
       "widgets_values": [
         2,
-        "pi_h3_2step_adapter.safetensors",
-        "pi_h3_4step_adapter.safetensors"
+        "pi_h3_1_5_2step_adapter.safetensors",
+        "pi_h3_1_5_4step_adapter.safetensors"
       ]
     },
     {
@@ -1888,17 +1842,9 @@
       "INT"
     ],
     [
-      45,
-      39,
-      1,
-      8,
-      3,
-      "FLOAT"
-    ],
-    [
       46,
       39,
-      2,
+      1,
       19,
       0,
       "MODEL"
@@ -1968,7 +1914,7 @@
         950,
         -50,
         330,
-        1208
+        1098
       ],
       "color": "#3f789e",
       "flags": {}
@@ -1977,7 +1923,7 @@
   "definitions": {
     "subgraphs": [
       {
-        "id": "799b4c5b-8fb3-4168-95e1-01c22ef56fe8",
+        "id": "757ac97e-9622-4cda-87b9-113d40e70884",
         "version": 1,
         "state": {
           "lastGroupId": 5,
@@ -2071,20 +2017,6 @@
             "pos": [
               24,
               24
-            ]
-          },
-          {
-            "id": "63ac4907-de46-4dcf-9a47-9cf91cadbf38",
-            "name": "FLOAT",
-            "type": "FLOAT",
-            "linkIds": [
-              42
-            ],
-            "localized_name": "FLOAT",
-            "label": "max_raw_t",
-            "pos": [
-              24,
-              44
             ]
           },
           {
@@ -2219,74 +2151,6 @@
             ]
           },
           {
-            "id": 38,
-            "type": "ComfyMathExpression",
-            "pos": [
-              970,
-              402
-            ],
-            "size": [
-              270,
-              150
-            ],
-            "flags": {},
-            "order": 2,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "a",
-                "name": "values.a",
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 39
-              },
-              {
-                "localized_name": "b",
-                "name": "values.b",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              },
-              {
-                "localized_name": "expression",
-                "name": "expression",
-                "type": "STRING",
-                "widget": {
-                  "name": "expression"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "FLOAT",
-                "name": "FLOAT",
-                "type": "FLOAT",
-                "links": [
-                  42
-                ]
-              },
-              {
-                "localized_name": "INT",
-                "name": "INT",
-                "type": "INT",
-                "links": null
-              },
-              {
-                "localized_name": "BOOL",
-                "name": "BOOL",
-                "type": "BOOLEAN",
-                "links": null
-              }
-            ],
-            "title": "max_raw_t",
-            "properties": {
-              "Node name for S&R": "ComfyMathExpression"
-            },
-            "widgets_values": [
-              "0.96 if a > 2 else 0.93"
-            ]
-          },
-          {
             "id": 2,
             "type": "Load LakonLab Adapter",
             "pos": [
@@ -2341,7 +2205,7 @@
               "Node name for S&R": "Load LakonLab Adapter"
             },
             "widgets_values": [
-              "pi_h3_2step_adapter.safetensors",
+              "pi_h3_1_5_2step_adapter.safetensors",
               1
             ]
           },
@@ -2400,7 +2264,7 @@
               "Node name for S&R": "Load LakonLab Adapter"
             },
             "widgets_values": [
-              "pi_h3_4step_adapter.safetensors",
+              "pi_h3_1_5_4step_adapter.safetensors",
               1
             ]
           },
@@ -2473,14 +2337,6 @@
             "type": "INT"
           },
           {
-            "id": 39,
-            "origin_id": 36,
-            "origin_slot": 0,
-            "target_id": 38,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
             "id": 35,
             "origin_id": 2,
             "origin_slot": 0,
@@ -2529,19 +2385,11 @@
             "type": "INT"
           },
           {
-            "id": 42,
-            "origin_id": 38,
-            "origin_slot": 0,
-            "target_id": -20,
-            "target_slot": 1,
-            "type": "FLOAT"
-          },
-          {
             "id": 37,
             "origin_id": 35,
             "origin_slot": 0,
             "target_id": -20,
-            "target_slot": 2,
+            "target_slot": 1,
             "type": "MODEL"
           },
           {

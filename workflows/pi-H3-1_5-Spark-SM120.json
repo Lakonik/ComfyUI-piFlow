@@ -1,8 +1,8 @@
 {
-  "id": "ce5c0ef8-9b93-434c-a3a8-75831e754d06",
+  "id": "e46adf73-48a4-4a6c-ab9e-c9aecd2d4416",
   "revision": 0,
   "last_node_id": 40,
-  "last_link_id": 54,
+  "last_link_id": 55,
   "nodes": [
     {
       "id": 1,
@@ -44,7 +44,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            23
+            24
           ]
         }
       ],
@@ -150,7 +150,8 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            3
+            3,
+            18
           ]
         }
       ],
@@ -193,7 +194,7 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            19
+            20
           ]
         }
       ],
@@ -280,7 +281,7 @@
           "widget": {
             "name": "length"
           },
-          "link": 49
+          "link": 50
         }
       ],
       "outputs": [
@@ -372,7 +373,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 52
+          "link": 53
         },
         {
           "localized_name": "steps",
@@ -381,7 +382,7 @@
           "widget": {
             "name": "steps"
           },
-          "link": 43
+          "link": 44
         },
         {
           "localized_name": "min_raw_t",
@@ -399,7 +400,7 @@
           "widget": {
             "name": "max_raw_t"
           },
-          "link": 44
+          "link": null
         },
         {
           "localized_name": "final_step_size_scale",
@@ -427,8 +428,8 @@
       "widgets_values": [
         2,
         0,
-        0.93,
-        0.6
+        1.0,
+        0.5
       ]
     },
     {
@@ -450,7 +451,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 53
+          "link": 54
         },
         {
           "localized_name": "conditioning",
@@ -569,7 +570,7 @@
           "type": "LATENT",
           "links": [
             17,
-            18
+            19
           ]
         },
         {
@@ -585,14 +586,14 @@
     },
     {
       "id": 12,
-      "type": "DWD Decode",
+      "type": "VAEDecode",
       "pos": [
         1400,
         620
       ],
       "size": [
         140,
-        26
+        46
       ],
       "flags": {},
       "order": 21,
@@ -603,6 +604,12 @@
           "name": "samples",
           "type": "LATENT",
           "link": 17
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 18
         }
       ],
       "outputs": [
@@ -611,12 +618,12 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            20
+            21
           ]
         }
       ],
       "properties": {
-        "Node name for S&R": "DWD Decode"
+        "Node name for S&R": "VAEDecode"
       }
     },
     {
@@ -624,7 +631,7 @@
       "type": "VAEDecodeAudio",
       "pos": [
         1400,
-        716
+        736
       ],
       "size": [
         164.2388671875,
@@ -638,13 +645,13 @@
           "localized_name": "samples",
           "name": "samples",
           "type": "LATENT",
-          "link": 18
+          "link": 19
         },
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 19
+          "link": 20
         }
       ],
       "outputs": [
@@ -653,7 +660,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            21
+            22
           ]
         }
       ],
@@ -666,7 +673,7 @@
       "type": "CreateVideo",
       "pos": [
         1400,
-        832
+        852
       ],
       "size": [
         284.158203125,
@@ -680,14 +687,14 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 20
+          "link": 21
         },
         {
           "localized_name": "audio",
           "name": "audio",
           "shape": 7,
           "type": "AUDIO",
-          "link": 21
+          "link": 22
         },
         {
           "localized_name": "fps",
@@ -745,7 +752,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            22
+            23
           ]
         }
       ],
@@ -779,7 +786,7 @@
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 22
+          "link": 23
         },
         {
           "localized_name": "filename_prefix",
@@ -829,7 +836,7 @@
       ],
       "properties": {},
       "widgets_values": [
-        "video/pi-H3-DWD",
+        "video/pi-H3",
         "auto",
         "auto",
         "auto"
@@ -854,7 +861,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 23
+          "link": 24
         },
         {
           "localized_name": "lora_name",
@@ -881,7 +888,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            42
+            43
           ]
         }
       ],
@@ -913,7 +920,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 45
+          "link": 46
         },
         {
           "localized_name": "shift_video",
@@ -940,7 +947,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            51
+            52
           ]
         }
       ],
@@ -992,7 +999,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            26
+            27
           ]
         },
         {
@@ -1051,7 +1058,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            29
+            30
           ]
         },
         {
@@ -1089,7 +1096,7 @@
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 26
+          "link": 27
         },
         {
           "localized_name": "upscale_method",
@@ -1107,7 +1114,7 @@
           "widget": {
             "name": "width"
           },
-          "link": 27
+          "link": 28
         },
         {
           "localized_name": "height",
@@ -1116,7 +1123,7 @@
           "widget": {
             "name": "height"
           },
-          "link": 28
+          "link": 29
         },
         {
           "localized_name": "crop",
@@ -1168,7 +1175,7 @@
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 29
+          "link": 30
         },
         {
           "localized_name": "upscale_method",
@@ -1186,7 +1193,7 @@
           "widget": {
             "name": "width"
           },
-          "link": 30
+          "link": 31
         },
         {
           "localized_name": "height",
@@ -1195,7 +1202,7 @@
           "widget": {
             "name": "height"
           },
-          "link": 31
+          "link": 32
         },
         {
           "localized_name": "crop",
@@ -1288,8 +1295,8 @@
           "type": "INT",
           "links": [
             4,
-            27,
-            30
+            28,
+            31
           ]
         },
         {
@@ -1298,8 +1305,8 @@
           "type": "INT",
           "links": [
             5,
-            28,
-            31
+            29,
+            32
           ]
         }
       ],
@@ -1331,14 +1338,14 @@
       "title": "Model links",
       "properties": {},
       "widgets_values": [
-        "## pi-H3 FL2VA\n\nThis is an FL2VA (first-last-frame to video and audio) workflow. It generates a video with synchronized audio from a text prompt, optionally conditioned on a first frame, a last frame, or both.\n\n## Model links\n\n**Base model**\n\n- Download [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) and save it to\n<br>`models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors`\n\n**pi-H3 adapters**\n\n- Download [pi_h3_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_dwd_adapter_int8_convrot.safetensors) and save it to \n<br>`models/loras/pi_h3_2step_dwd_adapter_int8_convrot.safetensors`\n\n  Alternative full-precision version: [pi_h3_2step_dwd_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_dwd_adapter/diffusion_pytorch_model.safetensors), saved to `models/loras/pi_h3_2step_dwd_adapter.safetensors`\n\n- Download [pi_h3_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter_int8_convrot.safetensors) and save it to \n<br>`models/loras/pi_h3_4step_dwd_adapter_int8_convrot.safetensors`\n\n  Alternative full-precision version: [pi_h3_4step_dwd_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter/diffusion_pytorch_model.safetensors), saved to `models/loras/pi_h3_4step_dwd_adapter.safetensors`\n\n**Text encoder**\n\n- Download [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) and save it to\n<br>`models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`\n\n**VAE**\n\n- Download [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) and save it to\n<br>`models/vae/minimax_h3_video_vae_int8_convrot.safetensors`\n\n  The video VAE only encodes the first and last frames, and decodes the video in the workflow without DWD.\n\n- Download [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) and save it to\n<br>`models/vae/minimax_h3_audio_vae_fp32.safetensors`\n\n**Model Storage Location**\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_fl2va_pruned_int8_convrot.safetensors\n│   ├── 📂 loras/\n│   │   ├── pi_h3_2step_dwd_adapter_int8_convrot.safetensors\n│   │   └── pi_h3_4step_dwd_adapter_int8_convrot.safetensors\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_int8_convrot.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Sampler steps\n\n`steps` on `pi-H3 Adapter (2 or 4 steps)` selects the adapter and its recommended `max_raw_t` (0.93 for 2 steps, 0.96 for 4 steps). `final_step_size_scale` is 0.6. `ModelSamplingMiniMaxH3` sets the video and audio shifts (12 and 3 by default).\n\n## Sparse attention\n\n`MiniMax H3 Spark Attention (SM120)` (Spark-Attn, for RTX 50 series and RTX PRO Blackwell GPUs) speeds up sampling. It comes from [Spark-H3](https://github.com/zechengtang/Spark-H3): see the pi-H3 docs of ComfyUI-piFlow for installation. Use the workflow for your GPU, or bypass the node to use dense attention."
+        "## pi-H3 1.5 FL2VA\n\nThis is an FL2VA (first-last-frame to video and audio) workflow. It generates a video with synchronized audio from a text prompt, optionally conditioned on a first frame, a last frame, or both.\n\npi-H3 1.5 works best with detailed prompts in the [official MiniMax H3 format](https://huggingface.co/MiniMaxAI/MiniMax-H3#prompting-guidance), like the example prompt.\n\n## Model links\n\n**Base model**\n\n- Download [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) and save it to\n<br>`models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors`\n\n**pi-H3 adapters**\n\n- Download [pi_h3_1_5_2step_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_adapter/diffusion_pytorch_model.safetensors) and save it to \n<br>`models/loras/pi_h3_1_5_2step_adapter.safetensors`\n\n- Download [pi_h3_1_5_4step_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_adapter/diffusion_pytorch_model.safetensors) and save it to \n<br>`models/loras/pi_h3_1_5_4step_adapter.safetensors`\n\n**Text encoder**\n\n- Download [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) and save it to\n<br>`models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`\n\n**VAE**\n\n- Download [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) and save it to\n<br>`models/vae/minimax_h3_video_vae_int8_convrot.safetensors`\n\n  The video VAE only encodes the first and last frames, and decodes the video in the workflow without DWD.\n\n- Download [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) and save it to\n<br>`models/vae/minimax_h3_audio_vae_fp32.safetensors`\n\n**Model Storage Location**\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_fl2va_pruned_int8_convrot.safetensors\n│   ├── 📂 loras/\n│   │   ├── pi_h3_1_5_2step_adapter.safetensors\n│   │   └── pi_h3_1_5_4step_adapter.safetensors\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_int8_convrot.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Sampler steps\n\n`steps` on `pi-H3 Adapter (2 or 4 steps)` selects the 2-step or 4-step adapter. `pi-Flow Scheduler` uses `max_raw_t` 1.0 and `final_step_size_scale` 0.5 for both. `ModelSamplingMiniMaxH3` sets the video and audio shifts (12 and 3 by default).\n\n## Sparse attention\n\n`MiniMax H3 Spark Attention (SM120)` (Spark-Attn, for RTX 50 series and RTX PRO Blackwell GPUs) speeds up sampling. It comes from [Spark-H3](https://github.com/zechengtang/Spark-H3): see the pi-H3 docs of ComfyUI-piFlow for installation. Use the workflow for your GPU, or bypass the node to use dense attention."
       ],
       "color": "#432",
       "bgcolor": "#653"
     },
     {
       "id": 39,
-      "type": "356a2ff0-98d5-4fa9-9bbd-452cccf6966f",
+      "type": "b989e274-461d-4dc4-8444-54a243f17ba3",
       "pos": [
         30,
         334
@@ -1355,7 +1362,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 42
+          "link": 43
         },
         {
           "name": "steps",
@@ -1389,17 +1396,8 @@
           "name": "INT",
           "type": "INT",
           "links": [
-            43,
-            54
-          ]
-        },
-        {
-          "label": "max_raw_t",
-          "localized_name": "FLOAT",
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": [
-            44
+            44,
+            55
           ]
         },
         {
@@ -1408,7 +1406,7 @@
           "name": "output",
           "type": "MODEL",
           "links": [
-            45
+            46
           ]
         }
       ],
@@ -1418,13 +1416,13 @@
       },
       "widgets_values": [
         2,
-        "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
-        "pi_h3_4step_dwd_adapter_int8_convrot.safetensors"
+        "pi_h3_1_5_2step_adapter.safetensors",
+        "pi_h3_1_5_4step_adapter.safetensors"
       ]
     },
     {
       "id": 40,
-      "type": "a74d60af-3935-41b1-a4bc-a21f1fa87ceb",
+      "type": "32703626-ab0e-4f0f-9562-0368de82a11d",
       "pos": [
         470,
         250
@@ -1453,7 +1451,7 @@
           "name": "INT",
           "type": "INT",
           "links": [
-            49
+            50
           ]
         }
       ],
@@ -1484,7 +1482,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 51
+          "link": 52
         },
         {
           "localized_name": "mode",
@@ -1502,7 +1500,7 @@
           "widget": {
             "name": "steps"
           },
-          "link": 54
+          "link": 55
         },
         {
           "localized_name": "warmup_mode",
@@ -1652,8 +1650,8 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            52,
-            53
+            53,
+            54
           ]
         }
       ],
@@ -1788,6 +1786,14 @@
     ],
     [
       18,
+      4,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      19,
       11,
       0,
       13,
@@ -1795,7 +1801,7 @@
       "LATENT"
     ],
     [
-      19,
+      20,
       5,
       0,
       13,
@@ -1803,7 +1809,7 @@
       "VAE"
     ],
     [
-      20,
+      21,
       12,
       0,
       14,
@@ -1811,7 +1817,7 @@
       "IMAGE"
     ],
     [
-      21,
+      22,
       13,
       0,
       14,
@@ -1819,7 +1825,7 @@
       "AUDIO"
     ],
     [
-      23,
+      24,
       1,
       0,
       17,
@@ -1827,7 +1833,7 @@
       "MODEL"
     ],
     [
-      26,
+      27,
       21,
       0,
       23,
@@ -1835,7 +1841,7 @@
       "IMAGE"
     ],
     [
-      27,
+      28,
       30,
       0,
       23,
@@ -1843,7 +1849,7 @@
       "INT"
     ],
     [
-      28,
+      29,
       30,
       1,
       23,
@@ -1851,7 +1857,7 @@
       "INT"
     ],
     [
-      29,
+      30,
       22,
       0,
       24,
@@ -1859,7 +1865,7 @@
       "IMAGE"
     ],
     [
-      30,
+      31,
       30,
       0,
       24,
@@ -1867,7 +1873,7 @@
       "INT"
     ],
     [
-      31,
+      32,
       30,
       1,
       24,
@@ -1875,7 +1881,7 @@
       "INT"
     ],
     [
-      42,
+      43,
       17,
       0,
       39,
@@ -1883,7 +1889,7 @@
       "MODEL"
     ],
     [
-      43,
+      44,
       39,
       0,
       8,
@@ -1891,23 +1897,15 @@
       "INT"
     ],
     [
-      44,
+      46,
       39,
       1,
-      8,
-      3,
-      "FLOAT"
-    ],
-    [
-      45,
-      39,
-      2,
       19,
       0,
       "MODEL"
     ],
     [
-      49,
+      50,
       40,
       0,
       6,
@@ -1915,7 +1913,7 @@
       "INT"
     ],
     [
-      22,
+      23,
       14,
       0,
       15,
@@ -1923,7 +1921,7 @@
       "VIDEO"
     ],
     [
-      51,
+      52,
       19,
       0,
       20,
@@ -1931,7 +1929,7 @@
       "MODEL"
     ],
     [
-      52,
+      53,
       20,
       0,
       8,
@@ -1939,7 +1937,7 @@
       "MODEL"
     ],
     [
-      53,
+      54,
       20,
       0,
       9,
@@ -1947,7 +1945,7 @@
       "MODEL"
     ],
     [
-      54,
+      55,
       39,
       0,
       20,
@@ -2020,12 +2018,12 @@
   "definitions": {
     "subgraphs": [
       {
-        "id": "356a2ff0-98d5-4fa9-9bbd-452cccf6966f",
+        "id": "b989e274-461d-4dc4-8444-54a243f17ba3",
         "version": 1,
         "state": {
           "lastGroupId": 5,
           "lastNodeId": 40,
-          "lastLinkId": 54,
+          "lastLinkId": 55,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -2051,12 +2049,12 @@
         },
         "inputs": [
           {
-            "id": "d52733e2-7307-4848-9bc1-edd76cc707b8",
+            "id": "781e3828-7608-4c65-b3c0-a4db275d7483",
             "name": "model",
             "type": "MODEL",
             "linkIds": [
               1,
-              33
+              34
             ],
             "localized_name": "model",
             "pos": [
@@ -2065,21 +2063,9 @@
             ]
           },
           {
-            "id": "81c97db4-92f6-427a-9bb5-db34e3a442bb",
+            "id": "bdb9af22-3448-4f4a-bfed-133da2744154",
             "name": "steps",
             "type": "INT",
-            "linkIds": [
-              46
-            ],
-            "pos": [
-              0,
-              0
-            ]
-          },
-          {
-            "id": "58ecdcd5-06af-4ca2-912c-2c60ae266bcf",
-            "name": "2-step adapter",
-            "type": "COMBO",
             "linkIds": [
               47
             ],
@@ -2089,11 +2075,23 @@
             ]
           },
           {
-            "id": "50f10d64-a0e9-4d82-ad1d-0a6fba648624",
-            "name": "4-step adapter",
+            "id": "0ff34823-5acd-41ce-9072-7984879722e9",
+            "name": "2-step adapter",
             "type": "COMBO",
             "linkIds": [
               48
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "08d61ac7-b3be-41b3-9247-8b181d5441d8",
+            "name": "4-step adapter",
+            "type": "COMBO",
+            "linkIds": [
+              49
             ],
             "pos": [
               0,
@@ -2103,11 +2101,11 @@
         ],
         "outputs": [
           {
-            "id": "2e5486c0-35fc-4606-936b-533f2a6c0a78",
+            "id": "f02a1b61-dd9d-4c53-b3a7-56942561ed94",
             "name": "INT",
             "type": "INT",
             "linkIds": [
-              40
+              41
             ],
             "localized_name": "INT",
             "label": "steps",
@@ -2117,25 +2115,11 @@
             ]
           },
           {
-            "id": "08b25231-24df-4cd0-a94a-663209cea5c6",
-            "name": "FLOAT",
-            "type": "FLOAT",
-            "linkIds": [
-              41
-            ],
-            "localized_name": "FLOAT",
-            "label": "max_raw_t",
-            "pos": [
-              24,
-              44
-            ]
-          },
-          {
-            "id": "6635e991-4bb5-43d0-89b5-d56f02dfeda4",
+            "id": "8e98d06e-5449-46a0-846a-3dd22dce6d38",
             "name": "output",
             "type": "MODEL",
             "linkIds": [
-              36
+              37
             ],
             "localized_name": "output",
             "label": "model",
@@ -2169,7 +2153,7 @@
                 "widget": {
                   "name": "value"
                 },
-                "link": 46
+                "link": 47
               }
             ],
             "outputs": [
@@ -2178,9 +2162,9 @@
                 "name": "INT",
                 "type": "INT",
                 "links": [
-                  37,
                   38,
-                  40
+                  39,
+                  41
                 ]
               }
             ],
@@ -2212,74 +2196,6 @@
                 "localized_name": "a",
                 "name": "values.a",
                 "type": "FLOAT,INT,BOOLEAN",
-                "link": 37
-              },
-              {
-                "localized_name": "b",
-                "name": "values.b",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              },
-              {
-                "localized_name": "expression",
-                "name": "expression",
-                "type": "STRING",
-                "widget": {
-                  "name": "expression"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "FLOAT",
-                "name": "FLOAT",
-                "type": "FLOAT",
-                "links": null
-              },
-              {
-                "localized_name": "INT",
-                "name": "INT",
-                "type": "INT",
-                "links": null
-              },
-              {
-                "localized_name": "BOOL",
-                "name": "BOOL",
-                "type": "BOOLEAN",
-                "links": [
-                  39
-                ]
-              }
-            ],
-            "title": "4-step adapter?",
-            "properties": {
-              "Node name for S&R": "ComfyMathExpression"
-            },
-            "widgets_values": [
-              "a > 2"
-            ]
-          },
-          {
-            "id": 38,
-            "type": "ComfyMathExpression",
-            "pos": [
-              970,
-              402
-            ],
-            "size": [
-              270,
-              150
-            ],
-            "flags": {},
-            "order": 5,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "a",
-                "name": "values.a",
-                "type": "FLOAT,INT,BOOLEAN",
                 "link": 38
               },
               {
@@ -2304,9 +2220,7 @@
                 "localized_name": "FLOAT",
                 "name": "FLOAT",
                 "type": "FLOAT",
-                "links": [
-                  41
-                ]
+                "links": null
               },
               {
                 "localized_name": "INT",
@@ -2318,15 +2232,17 @@
                 "localized_name": "BOOL",
                 "name": "BOOL",
                 "type": "BOOLEAN",
-                "links": null
+                "links": [
+                  40
+                ]
               }
             ],
-            "title": "max_raw_t",
+            "title": "4-step adapter?",
             "properties": {
               "Node name for S&R": "ComfyMathExpression"
             },
             "widgets_values": [
-              "0.96 if a > 2 else 0.93"
+              "a > 2"
             ]
           },
           {
@@ -2357,65 +2273,6 @@
                 "widget": {
                   "name": "adapter_name"
                 },
-                "link": 47
-              },
-              {
-                "localized_name": "adapter_strength",
-                "name": "adapter_strength",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "adapter_strength"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "MODEL",
-                "name": "MODEL",
-                "type": "MODEL",
-                "links": [
-                  34
-                ]
-              }
-            ],
-            "title": "Load 2-step adapter",
-            "properties": {
-              "Node name for S&R": "Load LakonLab Adapter"
-            },
-            "widgets_values": [
-              "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
-              1
-            ]
-          },
-          {
-            "id": 34,
-            "type": "Load LakonLab Adapter",
-            "pos": [
-              30,
-              486
-            ],
-            "size": [
-              270,
-              82
-            ],
-            "flags": {},
-            "order": 1,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "model",
-                "name": "model",
-                "type": "MODEL",
-                "link": 33
-              },
-              {
-                "localized_name": "adapter_name",
-                "name": "adapter_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "adapter_name"
-                },
                 "link": 48
               },
               {
@@ -2438,12 +2295,71 @@
                 ]
               }
             ],
+            "title": "Load 2-step adapter",
+            "properties": {
+              "Node name for S&R": "Load LakonLab Adapter"
+            },
+            "widgets_values": [
+              "pi_h3_1_5_2step_adapter.safetensors",
+              1
+            ]
+          },
+          {
+            "id": 34,
+            "type": "Load LakonLab Adapter",
+            "pos": [
+              30,
+              486
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 34
+              },
+              {
+                "localized_name": "adapter_name",
+                "name": "adapter_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "adapter_name"
+                },
+                "link": 49
+              },
+              {
+                "localized_name": "adapter_strength",
+                "name": "adapter_strength",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "adapter_strength"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  36
+                ]
+              }
+            ],
             "title": "Load 4-step adapter",
             "properties": {
               "Node name for S&R": "Load LakonLab Adapter"
             },
             "widgets_values": [
-              "pi_h3_4step_dwd_adapter_int8_convrot.safetensors",
+              "pi_h3_1_5_4step_adapter.safetensors",
               1
             ]
           },
@@ -2467,14 +2383,14 @@
                 "name": "on_false",
                 "shape": 7,
                 "type": "MODEL",
-                "link": 34
+                "link": 35
               },
               {
                 "localized_name": "on_true",
                 "name": "on_true",
                 "shape": 7,
                 "type": "MODEL",
-                "link": 35
+                "link": 36
               },
               {
                 "localized_name": "switch",
@@ -2483,7 +2399,7 @@
                 "widget": {
                   "name": "switch"
                 },
-                "link": 39
+                "link": 40
               }
             ],
             "outputs": [
@@ -2492,7 +2408,7 @@
                 "name": "output",
                 "type": "MODEL",
                 "links": [
-                  36
+                  37
                 ]
               }
             ],
@@ -2508,7 +2424,7 @@
         "groups": [],
         "links": [
           {
-            "id": 34,
+            "id": 35,
             "origin_id": 2,
             "origin_slot": 0,
             "target_id": 35,
@@ -2516,7 +2432,7 @@
             "type": "MODEL"
           },
           {
-            "id": 35,
+            "id": 36,
             "origin_id": 34,
             "origin_slot": 0,
             "target_id": 35,
@@ -2524,7 +2440,7 @@
             "type": "MODEL"
           },
           {
-            "id": 39,
+            "id": 40,
             "origin_id": 37,
             "origin_slot": 2,
             "target_id": 35,
@@ -2540,7 +2456,7 @@
             "type": "MODEL"
           },
           {
-            "id": 33,
+            "id": 34,
             "origin_id": -10,
             "origin_slot": 0,
             "target_id": 34,
@@ -2548,7 +2464,7 @@
             "type": "MODEL"
           },
           {
-            "id": 40,
+            "id": 41,
             "origin_id": 36,
             "origin_slot": 0,
             "target_id": -20,
@@ -2556,23 +2472,15 @@
             "type": "INT"
           },
           {
-            "id": 41,
-            "origin_id": 38,
-            "origin_slot": 0,
-            "target_id": -20,
-            "target_slot": 1,
-            "type": "FLOAT"
-          },
-          {
-            "id": 36,
+            "id": 37,
             "origin_id": 35,
             "origin_slot": 0,
             "target_id": -20,
-            "target_slot": 2,
+            "target_slot": 1,
             "type": "MODEL"
           },
           {
-            "id": 46,
+            "id": 47,
             "origin_id": -10,
             "origin_slot": 1,
             "target_id": 36,
@@ -2580,7 +2488,7 @@
             "type": "INT"
           },
           {
-            "id": 47,
+            "id": 48,
             "origin_id": -10,
             "origin_slot": 2,
             "target_id": 2,
@@ -2588,7 +2496,7 @@
             "type": "COMBO"
           },
           {
-            "id": 48,
+            "id": 49,
             "origin_id": -10,
             "origin_slot": 3,
             "target_id": 34,
@@ -2596,18 +2504,10 @@
             "type": "COMBO"
           },
           {
-            "id": 37,
-            "origin_id": 36,
-            "origin_slot": 0,
-            "target_id": 37,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
             "id": 38,
             "origin_id": 36,
             "origin_slot": 0,
-            "target_id": 38,
+            "target_id": 37,
             "target_slot": 0,
             "type": "INT"
           }
@@ -2615,12 +2515,12 @@
         "extra": {}
       },
       {
-        "id": "a74d60af-3935-41b1-a4bc-a21f1fa87ceb",
+        "id": "32703626-ab0e-4f0f-9562-0368de82a11d",
         "version": 1,
         "state": {
           "lastGroupId": 5,
           "lastNodeId": 40,
-          "lastLinkId": 54,
+          "lastLinkId": 55,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -2646,11 +2546,11 @@
         },
         "inputs": [
           {
-            "id": "d0484a8e-11dc-4ba1-8a63-cfa9900f9865",
+            "id": "b1f6965f-994d-4004-966f-3582409ec995",
             "name": "seconds",
             "type": "FLOAT",
             "linkIds": [
-              50
+              51
             ],
             "pos": [
               0,
@@ -2660,7 +2560,7 @@
         ],
         "outputs": [
           {
-            "id": "6ce08b9d-e5b9-4bb7-8e98-355cbdcb21a2",
+            "id": "68f79b07-c244-478b-a5ac-c1e26925b8d8",
             "name": "INT",
             "type": "INT",
             "linkIds": [
@@ -2698,7 +2598,7 @@
                 "widget": {
                   "name": "value"
                 },
-                "link": 50
+                "link": 51
               }
             ],
             "outputs": [
@@ -2707,7 +2607,7 @@
                 "name": "FLOAT",
                 "type": "FLOAT",
                 "links": [
-                  32
+                  33
                 ]
               }
             ],
@@ -2738,7 +2638,7 @@
                 "localized_name": "a",
                 "name": "values.a",
                 "type": "FLOAT,INT,BOOLEAN",
-                "link": 32
+                "link": 33
               },
               {
                 "localized_name": "b",
@@ -2799,7 +2699,7 @@
             "type": "INT"
           },
           {
-            "id": 50,
+            "id": 51,
             "origin_id": -10,
             "origin_slot": 0,
             "target_id": 31,
@@ -2807,7 +2707,7 @@
             "type": "FLOAT"
           },
           {
-            "id": 32,
+            "id": 33,
             "origin_id": 31,
             "origin_slot": 0,
             "target_id": 32,

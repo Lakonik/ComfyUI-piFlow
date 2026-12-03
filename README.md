@@ -6,6 +6,8 @@
   The fastest MiniMax H3. 2–4 steps, no VAE decoder.
   <br>
   **[[Workflows](docs/piH3.md)]**
+  <br>
+  **The workflows are updated for pi-H3 1.5. Please use the latest version.**
 
   <img src="https://hanshengchen.com/blog/pi-h3/teaser.jpg" width=250 alt=""/>
 

@@ -399,7 +399,7 @@
           "widget": {
             "name": "max_raw_t"
           },
-          "link": 44
+          "link": null
         },
         {
           "localized_name": "final_step_size_scale",
@@ -427,8 +427,8 @@
       "widgets_values": [
         2,
         0,
-        0.93,
-        0.6
+        1.0,
+        0.5
       ]
     },
     {
@@ -1331,14 +1331,14 @@
       "title": "Model links",
       "properties": {},
       "widgets_values": [
-        "## pi-H3 FL2VA\n\nThis is an FL2VA (first-last-frame to video and audio) workflow. It generates a video with synchronized audio from a text prompt, optionally conditioned on a first frame, a last frame, or both.\n\n## Model links\n\n**Base model**\n\n- Download [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) and save it to\n<br>`models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors`\n\n**pi-H3 adapters**\n\n- Download [pi_h3_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_dwd_adapter_int8_convrot.safetensors) and save it to \n<br>`models/loras/pi_h3_2step_dwd_adapter_int8_convrot.safetensors`\n\n  Alternative full-precision version: [pi_h3_2step_dwd_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_dwd_adapter/diffusion_pytorch_model.safetensors), saved to `models/loras/pi_h3_2step_dwd_adapter.safetensors`\n\n- Download [pi_h3_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter_int8_convrot.safetensors) and save it to \n<br>`models/loras/pi_h3_4step_dwd_adapter_int8_convrot.safetensors`\n\n  Alternative full-precision version: [pi_h3_4step_dwd_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter/diffusion_pytorch_model.safetensors), saved to `models/loras/pi_h3_4step_dwd_adapter.safetensors`\n\n**Text encoder**\n\n- Download [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) and save it to\n<br>`models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`\n\n**VAE**\n\n- Download [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) and save it to\n<br>`models/vae/minimax_h3_video_vae_int8_convrot.safetensors`\n\n  The video VAE only encodes the first and last frames, and decodes the video in the workflow without DWD.\n\n- Download [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) and save it to\n<br>`models/vae/minimax_h3_audio_vae_fp32.safetensors`\n\n**Model Storage Location**\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_fl2va_pruned_int8_convrot.safetensors\n│   ├── 📂 loras/\n│   │   ├── pi_h3_2step_dwd_adapter_int8_convrot.safetensors\n│   │   └── pi_h3_4step_dwd_adapter_int8_convrot.safetensors\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_int8_convrot.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Sampler steps\n\n`steps` on `pi-H3 Adapter (2 or 4 steps)` selects the adapter and its recommended `max_raw_t` (0.93 for 2 steps, 0.96 for 4 steps). `final_step_size_scale` is 0.6. `ModelSamplingMiniMaxH3` sets the video and audio shifts (12 and 3 by default).\n\n## Sparse attention\n\n`MiniMax H3 Spark Attention (SM86)` (Spark-Attn, for RTX 30 series GPUs) speeds up sampling. It comes from [Spark-H3](https://github.com/zechengtang/Spark-H3): see the pi-H3 docs of ComfyUI-piFlow for installation. Use the workflow for your GPU, or bypass the node to use dense attention."
+        "## pi-H3 1.5 FL2VA\n\nThis is an FL2VA (first-last-frame to video and audio) workflow. It generates a video with synchronized audio from a text prompt, optionally conditioned on a first frame, a last frame, or both.\n\npi-H3 1.5 works best with detailed prompts in the [official MiniMax H3 format](https://huggingface.co/MiniMaxAI/MiniMax-H3#prompting-guidance), like the example prompt.\n\n## Model links\n\n**Base model**\n\n- Download [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) and save it to\n<br>`models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors`\n\n**pi-H3 adapters**\n\n- Download [pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors) and save it to \n<br>`models/loras/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors`\n\n  Alternative fp16 version: [pi_h3_1_5_2step_dwd_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter/diffusion_pytorch_model.safetensors), saved to `models/loras/pi_h3_1_5_2step_dwd_adapter.safetensors`\n\n- Download [pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors) and save it to \n<br>`models/loras/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors`\n\n  Alternative fp16 version: [pi_h3_1_5_4step_dwd_adapter/diffusion_pytorch_model.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter/diffusion_pytorch_model.safetensors), saved to `models/loras/pi_h3_1_5_4step_dwd_adapter.safetensors`\n\n**Text encoder**\n\n- Download [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) and save it to\n<br>`models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`\n\n**VAE**\n\n- Download [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) and save it to\n<br>`models/vae/minimax_h3_video_vae_int8_convrot.safetensors`\n\n  The video VAE only encodes the first and last frames, and decodes the video in the workflow without DWD.\n\n- Download [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) and save it to\n<br>`models/vae/minimax_h3_audio_vae_fp32.safetensors`\n\n**Model Storage Location**\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_fl2va_pruned_int8_convrot.safetensors\n│   ├── 📂 loras/\n│   │   ├── pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors\n│   │   └── pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_int8_convrot.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Sampler steps\n\n`steps` on `pi-H3 Adapter (2 or 4 steps)` selects the 2-step or 4-step adapter. `pi-Flow Scheduler` uses `max_raw_t` 1.0 and `final_step_size_scale` 0.5 for both. `ModelSamplingMiniMaxH3` sets the video and audio shifts (12 and 3 by default).\n\n## Sparse attention\n\n`MiniMax H3 Spark Attention (SM86)` (Spark-Attn, for RTX 30 series GPUs) speeds up sampling. It comes from [Spark-H3](https://github.com/zechengtang/Spark-H3): see the pi-H3 docs of ComfyUI-piFlow for installation. Use the workflow for your GPU, or bypass the node to use dense attention."
       ],
       "color": "#432",
       "bgcolor": "#653"
     },
     {
       "id": 39,
-      "type": "356a2ff0-98d5-4fa9-9bbd-452cccf6966f",
+      "type": "74e523af-b2e7-40de-a364-52a8ab46a076",
       "pos": [
         30,
         334
@@ -1394,15 +1394,6 @@
           ]
         },
         {
-          "label": "max_raw_t",
-          "localized_name": "FLOAT",
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": [
-            44
-          ]
-        },
-        {
           "label": "model",
           "localized_name": "output",
           "name": "output",
@@ -1418,8 +1409,8 @@
       },
       "widgets_values": [
         2,
-        "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
-        "pi_h3_4step_dwd_adapter_int8_convrot.safetensors"
+        "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+        "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors"
       ]
     },
     {
@@ -1891,17 +1882,9 @@
       "INT"
     ],
     [
-      44,
-      39,
-      1,
-      8,
-      3,
-      "FLOAT"
-    ],
-    [
       45,
       39,
-      2,
+      1,
       19,
       0,
       "MODEL"
@@ -2020,7 +2003,7 @@
   "definitions": {
     "subgraphs": [
       {
-        "id": "356a2ff0-98d5-4fa9-9bbd-452cccf6966f",
+        "id": "74e523af-b2e7-40de-a364-52a8ab46a076",
         "version": 1,
         "state": {
           "lastGroupId": 5,
@@ -2114,20 +2097,6 @@
             "pos": [
               24,
               24
-            ]
-          },
-          {
-            "id": "08b25231-24df-4cd0-a94a-663209cea5c6",
-            "name": "FLOAT",
-            "type": "FLOAT",
-            "linkIds": [
-              41
-            ],
-            "localized_name": "FLOAT",
-            "label": "max_raw_t",
-            "pos": [
-              24,
-              44
             ]
           },
           {
@@ -2262,74 +2231,6 @@
             ]
           },
           {
-            "id": 38,
-            "type": "ComfyMathExpression",
-            "pos": [
-              970,
-              402
-            ],
-            "size": [
-              270,
-              150
-            ],
-            "flags": {},
-            "order": 5,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "a",
-                "name": "values.a",
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 38
-              },
-              {
-                "localized_name": "b",
-                "name": "values.b",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              },
-              {
-                "localized_name": "expression",
-                "name": "expression",
-                "type": "STRING",
-                "widget": {
-                  "name": "expression"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "FLOAT",
-                "name": "FLOAT",
-                "type": "FLOAT",
-                "links": [
-                  41
-                ]
-              },
-              {
-                "localized_name": "INT",
-                "name": "INT",
-                "type": "INT",
-                "links": null
-              },
-              {
-                "localized_name": "BOOL",
-                "name": "BOOL",
-                "type": "BOOLEAN",
-                "links": null
-              }
-            ],
-            "title": "max_raw_t",
-            "properties": {
-              "Node name for S&R": "ComfyMathExpression"
-            },
-            "widgets_values": [
-              "0.96 if a > 2 else 0.93"
-            ]
-          },
-          {
             "id": 2,
             "type": "Load LakonLab Adapter",
             "pos": [
@@ -2384,7 +2285,7 @@
               "Node name for S&R": "Load LakonLab Adapter"
             },
             "widgets_values": [
-              "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
+              "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
               1
             ]
           },
@@ -2443,7 +2344,7 @@
               "Node name for S&R": "Load LakonLab Adapter"
             },
             "widgets_values": [
-              "pi_h3_4step_dwd_adapter_int8_convrot.safetensors",
+              "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
               1
             ]
           },
@@ -2556,19 +2457,11 @@
             "type": "INT"
           },
           {
-            "id": 41,
-            "origin_id": 38,
-            "origin_slot": 0,
-            "target_id": -20,
-            "target_slot": 1,
-            "type": "FLOAT"
-          },
-          {
             "id": 36,
             "origin_id": 35,
             "origin_slot": 0,
             "target_id": -20,
-            "target_slot": 2,
+            "target_slot": 1,
             "type": "MODEL"
           },
           {
@@ -2600,14 +2493,6 @@
             "origin_id": 36,
             "origin_slot": 0,
             "target_id": 37,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
-            "id": 38,
-            "origin_id": 36,
-            "origin_slot": 0,
-            "target_id": 38,
             "target_slot": 0,
             "type": "INT"
           }
