@@ -33,6 +33,25 @@ pi-H3-DWD workflow (ComfyUI's built-in Sol-Attn):
 | 864x480 | 14.3 s | 36.7 s | 74.0 s |
 | 1344x768 | 35.9 s | 87.2 s | 164.6 s |
 
+Two caveats that move these numbers more than swapping the workflow does, both measured on a
+**locked** (stock clock) RTX 3090:
+
+- **The first run after a boot is about 2× slower** — the identical job takes 36.0 s cold and
+  18.0 s warm at 544x960 / 124 frames. The gap is the OS page cache, not scheduling: restarting
+  ComfyUI does not reset it, only dropping the cache or running something else does. The tables
+  above assume a warm card, so a first-run measurement will look like a regression when it isn't.
+- **Peak VRAM does not grow with duration.** 5 s peaked at 23.33 GB and 15 s at 22.17 GB on the
+  same stack, so a card that fits a 15 s clip also fits a 5 s one at the same high-water mark —
+  duration buys time, not memory.
+
+For predicting a case that isn't in the tables, four warm runs fit
+`render ≈ 1.07e-11 × (pixels × frames)^1.57` within ±7% over a 3× range: doubling duration costs
+about 3.05×, doubling pixel count about 3.22×. It is a shape, not an absolute — it predicts 13.0 s
+for 864x480 / 5 s against the 14.6 s in the table above, so an unlocked card sits roughly 10% under
+the curve.
+
+Measured rows with raw logs: [h3-3090-bench](https://github.com/yanbangqing-beep/h3-3090-bench) (MIT).
+
 ## Workflows
 
 This repo provides video generation [workflows](../workflows) based on MiniMax H3.
