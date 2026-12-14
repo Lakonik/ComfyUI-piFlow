@@ -10,7 +10,7 @@ pi-H3 distills [MiniMax H3](https://www.minimax.io/blog/minimax-h3) into a 2- or
 
 ## Speed
 
-The pi-H3 DWD workflows are the fastest way to generate MiniMax H3 videos. End-to-end time at 2 steps (INT8 ConvRot) on an **unlocked RTX 3090** ([gpu-unlock](https://github.com/zagitta/gpu-unlock), recommended) with **CUDA 13**, with the models loaded and the prompt encoded:
+The pi-H3 DWD workflows are the fastest way to generate MiniMax H3 videos. The tables show end-to-end times for warm runs with the prompt already encoded. We used two sampling steps, INT8 ConvRot weights, and CUDA 13 on an RTX 3090 with [gpu-unlock](https://github.com/zagitta/gpu-unlock).
 
 pi-H3-DWD-Spark workflow ([Spark-Attn](https://github.com/zechengtang/Spark-H3), recommended):
 
@@ -60,14 +60,16 @@ All pi-H3 workflows use sparse attention to speed up sampling. Bypass the sparse
 
 [Spark-Attn](https://github.com/zechengtang/Spark-H3) is a block sparse attention method for MiniMax H3 that groups similar tokens into blocks and reweights the tokens it approximates. Of the three options, it keeps pi-H3 videos the closest to dense attention. The Spark-Attn workflows run its `MiniMax H3 Spark Attention` node in `speed` mode, so every step is sparse. The node is built for one GPU architecture, so use the workflow for your GPU.
 
-To install it, download the [Spark-H3 release](https://github.com/zechengtang/Spark-H3/releases) archive for your operating system and GPU (e.g. `ComfyUI-Spark-H3-0.2.0-linux-x86_64-sm86-cu130.zip` for an RTX 30 series GPU on Linux), extract it into your ComfyUI `custom_nodes` directory, and run its installer with the Python that runs ComfyUI:
+To install it, download the [Spark-H3 release](https://github.com/zechengtang/Spark-H3/releases) archive for your operating system and GPU (e.g. `ComfyUI-Spark-H3-0.2.1-linux-x86_64-sm86-cu130.zip` for an RTX 30 series GPU on Linux), extract it into your ComfyUI `custom_nodes` directory, and run its installer with the Python that runs ComfyUI:
 ```bash
 # run the following commands in your ComfyUI `custom_nodes` directory
-unzip ComfyUI-Spark-H3-0.2.0-linux-x86_64-sm86-cu130.zip
+unzip ComfyUI-Spark-H3-0.2.1-linux-x86_64-sm86-cu130.zip
 python ComfyUI-Spark-H3/install.py
 ```
 
-Spark-H3 lists ComfyUI up to v0.44 as supported; we tested it with ComfyUI v0.46.0.
+Restart ComfyUI after installing or updating Spark-H3. For ComfyUI 0.48.x, use Spark-H3 0.2.1 or newer to avoid the missing `spark_attn` argument error. [Issue #56](https://github.com/Lakonik/ComfyUI-piFlow/issues/56)
+
+On ComfyUI 0.48.0 or newer, you can also replace the Spark-H3 node with the built-in **Model Sparse Attention** node and set `method` to `spark-attn`.
 
 #### Kijai's Sol-Attn
 
@@ -132,3 +134,7 @@ VAE
 ### pi-H3 1.0 workflows
 
 The pi-H3 1.0 workflows are in [workflows/legacy/pi-H3-1.0](../workflows/legacy/pi-H3-1.0). They use the pi-H3 1.0 adapters, linked in each workflow's note.
+
+## Troubleshooting
+
+- **`No DWD pixels for this latent` on ROCm.** Try adding `--disable-dynamic-vram` to your ComfyUI launch options, replacing `--enable-dynamic-vram` if present. Restart ComfyUI and rerun the workflow. [Issue #55](https://github.com/Lakonik/ComfyUI-piFlow/issues/55)
