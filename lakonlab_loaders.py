@@ -24,9 +24,13 @@ from .modules.architectures.minimax_h3_dwd import patch_minimax_h3_dwd
 old_flux_to_diffusers = comfy.utils.flux_to_diffusers
 
 
+# Only the Flux.2 layouts use this map. Every other model that core sends here
+# (Flux.1, Chroma, Chroma Radiance, LongCat Image, ...) keeps core's own map.
+FLUX2_IMAGE_MODELS = ('flux2', 'gm_flux2', 'asym_flux2')
+
+
 def flux_to_diffusers(mmdit_config, output_prefix=""):
-    # Todo: need a better way to determine Flux.1 vs Flux.2
-    if mmdit_config.get('image_model', 'flux') in ('flux', 'gm_flux'):
+    if mmdit_config.get('image_model', 'flux') not in FLUX2_IMAGE_MODELS:
         return old_flux_to_diffusers(mmdit_config, output_prefix=output_prefix)
 
     n_double_layers = mmdit_config.get("depth", 0)
