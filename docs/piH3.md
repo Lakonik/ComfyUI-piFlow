@@ -12,26 +12,28 @@ pi-H3 distills [MiniMax H3](https://www.minimax.io/blog/minimax-h3) into a 2- or
 
 The pi-H3 DWD workflows are the fastest way to generate MiniMax H3 videos. The tables show end-to-end times for warm runs with the prompt already encoded. We used two sampling steps, INT8 ConvRot weights, and CUDA 13 on an RTX 3090 with [gpu-unlock](https://github.com/zagitta/gpu-unlock).
 
-pi-H3-DWD-Spark workflow ([Spark-Attn](https://github.com/zechengtang/Spark-H3), recommended):
+### Built-in Spark-Attn
+
+| Resolution | 5 s | 10 s | 15 s |
+|---|---|---|---|
+| 864x480 | 14.5 s | 35.5 s | 59.1 s |
+| 1344x768 | 33.7 s | 76.6 s | 135.2 s |
+
+### Spark-Attn extension
 
 | Resolution | 5 s | 10 s | 15 s |
 |---|---|---|---|
 | 864x480 | 14.6 s | 36.4 s | 73.2 s |
 | 1344x768 | 34.6 s | 80.6 s | 147.7 s |
 
-pi-H3-DWD-KJ-Sol workflow (Kijai's [Sol-Attn](https://github.com/kijai/ComfyUI-SolAttn_triton)):
+### Sol-Attn extension
 
 | Resolution | 5 s | 10 s | 15 s |
 |---|---|---|---|
 | 864x480 | 14.6 s | 40.2 s | 81.7 s |
 | 1344x768 | 41.0 s | 114.2 s | 234.1 s |
 
-pi-H3-DWD workflow (ComfyUI's built-in Sol-Attn):
-
-| Resolution | 5 s | 10 s | 15 s |
-|---|---|---|---|
-| 864x480 | 14.3 s | 36.7 s | 74.0 s |
-| 1344x768 | 35.9 s | 87.2 s | 164.6 s |
+For more RTX 3090 timings and VRAM measurements, see the [community benchmarks in issue #57](https://github.com/Lakonik/ComfyUI-piFlow/issues/57).
 
 ## Workflows
 
@@ -43,47 +45,47 @@ pi-H3 1.5 provides 2-step and 4-step adapters. We recommend the DWD workflow, wh
 
 Please download the workflow below and drag it into ComfyUI to load it. Set `steps` on the `pi-H3 Adapter (2 or 4 steps)` node to switch between the 2-step and 4-step adapters.
 
-- **pi-H3-1_5-DWD-Spark workflow**: video predicted by DWD, with [Spark-Attn](#spark-attn) (**strongly recommended**, needs [Spark-H3](#spark-attn)). Download the version for your GPU: [RTX 30 series (SM86)](../workflows/pi-H3-1_5-DWD-Spark-SM86.json), [RTX 40 series (SM89)](../workflows/pi-H3-1_5-DWD-Spark-SM89.json), or [RTX 50 series and RTX PRO Blackwell (SM120)](../workflows/pi-H3-1_5-DWD-Spark-SM120.json).
-
-All workflows are listed below. Pick a row (with or without DWD) and a sparse attention, and for Spark-Attn the version for your GPU. The workflows without DWD decode the video with the VAE.
-
-| | Spark-Attn (recommended) | Kijai's Sol-Attn | ComfyUI's built-in Sol-Attn |
-|---|---|---|---|
-| DWD | [SM86](../workflows/pi-H3-1_5-DWD-Spark-SM86.json), [SM89](../workflows/pi-H3-1_5-DWD-Spark-SM89.json), [SM120](../workflows/pi-H3-1_5-DWD-Spark-SM120.json) | [pi-H3-1_5-DWD-KJ-Sol.json](../workflows/pi-H3-1_5-DWD-KJ-Sol.json) | [pi-H3-1_5-DWD.json](../workflows/pi-H3-1_5-DWD.json) |
-| Without DWD | [SM86](../workflows/pi-H3-1_5-Spark-SM86.json), [SM89](../workflows/pi-H3-1_5-Spark-SM89.json), [SM120](../workflows/pi-H3-1_5-Spark-SM120.json) | [pi-H3-1_5-KJ-Sol.json](../workflows/pi-H3-1_5-KJ-Sol.json) | [pi-H3-1_5.json](../workflows/pi-H3-1_5.json) |
+| | Built-in Spark-Attn (recommended) | Spark-Attn extension | Sol-Attn extension |
+|--|---|---|---|
+| DWD | [pi-H3-1_5-DWD.json](../workflows/pi-H3-1_5-DWD.json) | [SM86](../workflows/pi-H3-1_5-DWD-Spark-SM86.json), [SM89](../workflows/pi-H3-1_5-DWD-Spark-SM89.json), [SM120](../workflows/pi-H3-1_5-DWD-Spark-SM120.json) | [pi-H3-1_5-DWD-KJ-Sol.json](../workflows/pi-H3-1_5-DWD-KJ-Sol.json) |
+| Without DWD | [pi-H3-1_5.json](../workflows/pi-H3-1_5.json) | [SM86](../workflows/pi-H3-1_5-Spark-SM86.json), [SM89](../workflows/pi-H3-1_5-Spark-SM89.json), [SM120](../workflows/pi-H3-1_5-Spark-SM120.json) | [pi-H3-1_5-KJ-Sol.json](../workflows/pi-H3-1_5-KJ-Sol.json) |
 
 ### Sparse attention
 
-All pi-H3 workflows use sparse attention to speed up sampling. Bypass the sparse attention node in any workflow to use dense attention.
+Every pi-H3 workflow uses sparse attention to speed up sampling. The three columns of the table above differ only in which one they use. To turn it off, bypass the sparse attention node. The workflow still works, just slower.
 
-#### Spark-Attn
+#### Built-in Spark-Attn (recommended)
 
-[Spark-Attn](https://github.com/zechengtang/Spark-H3) is a block sparse attention method for MiniMax H3 that groups similar tokens into blocks and reweights the tokens it approximates. Of the three options, it keeps pi-H3 videos the closest to dense attention. The Spark-Attn workflows run its `MiniMax H3 Spark Attention` node in `speed` mode, so every step is sparse. The node is built for one GPU architecture, so use the workflow for your GPU.
+Built-in Spark-Attn requires ComfyUI 0.48.0 or newer and a supported GPU. ComfyUI falls back to dense attention when the Spark kernel is unavailable.
 
-To install it, download the [Spark-H3 release](https://github.com/zechengtang/Spark-H3/releases) archive for your operating system and GPU (e.g. `ComfyUI-Spark-H3-0.2.1-linux-x86_64-sm86-cu130.zip` for an RTX 30 series GPU on Linux), extract it into your ComfyUI `custom_nodes` directory, and run its installer with the Python that runs ComfyUI:
-```bash
-# run the following commands in your ComfyUI `custom_nodes` directory
-unzip ComfyUI-Spark-H3-0.2.1-linux-x86_64-sm86-cu130.zip
-python ComfyUI-Spark-H3/install.py
-```
+#### Spark-Attn extension
 
-Restart ComfyUI after installing or updating Spark-H3. For ComfyUI 0.48.x, use Spark-H3 0.2.1 or newer to avoid the missing `spark_attn` argument error. [Issue #56](https://github.com/Lakonik/ComfyUI-piFlow/issues/56)
+Choose the workflow for your GPU. Use SM86 for RTX 30 series, SM89 for RTX 40 series, or SM120 for RTX 50 series and RTX PRO Blackwell. With ComfyUI 0.48.x, use Spark-H3 0.2.1 or newer. [Issue #56](https://github.com/Lakonik/ComfyUI-piFlow/issues/56)
 
-On ComfyUI 0.48.0 or newer, you can also replace the Spark-H3 node with the built-in **Model Sparse Attention** node and set `method` to `spark-attn`.
+To install the extension:
 
-#### Kijai's Sol-Attn
+1. Download the latest archive for your OS and GPU from the [Spark-H3 releases](https://github.com/zechengtang/Spark-H3/releases), e.g. `ComfyUI-Spark-H3-0.2.1-linux-x86_64-sm86-cu130.zip` for an RTX 30 series GPU on Linux.
+2. Extract it into your ComfyUI `custom_nodes` directory and run its installer with the Python that runs ComfyUI:
+   ```bash
+   # in your ComfyUI `custom_nodes` directory
+   unzip ComfyUI-Spark-H3-0.2.1-linux-x86_64-sm86-cu130.zip
+   python ComfyUI-Spark-H3/install.py
+   ```
+3. Restart ComfyUI.
 
-The KJ-Sol workflows use the BF16 Sol-Attn of Kijai's [ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton) (the `Patch Sol-Attn` node), which works on any GPU that Triton supports. To install it, clone it into your ComfyUI `custom_nodes` directory. It needs [Triton](https://github.com/triton-lang/triton) (on Windows, [triton-windows](https://github.com/woct0rdho/triton-windows)).
-```bash
-# run the following command in your ComfyUI `custom_nodes` directory
-git clone https://github.com/kijai/ComfyUI-SolAttn_triton
-```
+#### Sol-Attn extension
 
-Its Triton kernels are compiled and tuned on the first run, so the first video takes longer.
+The Sol-Attn extension requires a GPU supported by Triton. It was slower than built-in Spark-Attn on the RTX 3090 for the longer clips in the [speed tables](#speed).
 
-#### ComfyUI's built-in Sol-Attn
+To install the extension:
 
-ComfyUI's built-in Sol-Attn (the `Model Sparse Attention` node) needs no extra installation, but it runs in INT8 and visibly degrades pi-H3 videos.
+1. Install [Triton](https://github.com/triton-lang/triton) in the Python that runs ComfyUI (on Windows, use [triton-windows](https://github.com/woct0rdho/triton-windows)).
+2. Clone the extension into your ComfyUI `custom_nodes` directory:
+   ```bash
+   # in your ComfyUI `custom_nodes` directory
+   git clone https://github.com/kijai/ComfyUI-SolAttn_triton
+   ```
+3. Restart ComfyUI.
 
 ### Model links
 
