@@ -45,6 +45,12 @@ This code repository is licensed under the Apache-2.0 License. Models used in th
 
 ## Changelog
 
+- **v1.4.4** (2026-12-21)
+  - Use built-in Spark-Attn in the standard pi-H3 workflows on ComfyUI 0.48.0 or newer ([#56](https://github.com/Lakonik/ComfyUI-piFlow/issues/56)).
+  - Fix GMFlow on PyTorch builds without `torch.jit.script` ([#59](https://github.com/Lakonik/ComfyUI-piFlow/issues/59)).
+  - Fix Diffusers LoRA loading for non-Flux.2 models ([#60](https://github.com/Lakonik/ComfyUI-piFlow/issues/60)).
+  - Fix a pi-Flow sampler crash on ComfyUI 0.49.0 ([#62](https://github.com/Lakonik/ComfyUI-piFlow/issues/62)).
+
 - **v1.4.3** (2026-12-02)
   - Add pi-H3 1.5 workflows, now the recommended pi-H3 workflows. The pi-H3 1.0 workflows move to `workflows/legacy/pi-H3-1.0`.
   - Fix the `expected scalar type BFloat16 but found Half` error of the pi-H3 DWD head without dynamic VRAM ([#44](https://github.com/Lakonik/ComfyUI-piFlow/issues/44)).
