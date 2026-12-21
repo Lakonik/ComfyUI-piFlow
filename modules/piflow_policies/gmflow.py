@@ -8,7 +8,11 @@ import torch
 from .base import BasePolicy
 
 
-@torch.jit.script
+def script_or_compile(fn):
+    return torch.jit.script(fn) if hasattr(torch.jit, "script") else torch.compile(fn, fullgraph=True, dynamic=False)
+
+
+@script_or_compile
 def gmflow_posterior_mean_jit(
         sigma_t_src, sigma_t, x_t_src, x_t,
         gm_means, gm_vars, gm_logweights,
