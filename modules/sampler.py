@@ -47,7 +47,7 @@ def _calc_cond_batch_outer(model: BasePiFlow, conds: list[list[dict]], x_in: tor
 
 
 class CompositePolicy(BasePolicy):
-    def __init__(self, entries: list[tuple[BasePolicy, list[int] | None, torch.Tensor]]):
+    def __init__(self, entries: list[tuple[BasePolicy, list[int] | None, torch.Tensor | float]]):
         self.entries = entries
 
     @staticmethod
@@ -165,10 +165,14 @@ def _calc_cond_batch(model: BasePiFlow, conds: list[list[dict]], x_in: torch.Ten
     for entries in out_conds:
         if len(entries) == 0:
             raise RuntimeError("No active pi-Flow conditioning was available for this sampling step.")
-        if len(entries) == 1 and entries[0][1] is None and not torch.any(entries[0][2] == 0).item():
-            policies.append(entries[0][0])
-        else:
-            policies.append(CompositePolicy(entries))
+        if len(entries) == 1:
+            policy, area, mult = entries[0]
+            if area is None:
+                has_zero_weight = (mult == 0).any().item() if torch.is_tensor(mult) else mult == 0
+                if not has_zero_weight:
+                    policies.append(policy)
+                    continue
+        policies.append(CompositePolicy(entries))
 
     if len(policies) == 1:
         return policies[0]
